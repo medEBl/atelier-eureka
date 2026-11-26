@@ -1,5 +1,6 @@
 const express = require('express');
 const { Eureka } = require('eureka-js-client');
+const pkg = require('./package.json');
 
 const PORT = parseInt(process.env.PORT || '8083', 10);
 const HOST = process.env.HOST || 'localhost';
@@ -13,8 +14,22 @@ app.get('/api/meetings/hello', (req, res) => {
   res.send(`Hello from Meeting service (port ${PORT})`);
 });
 
-// Simple health endpoint used as Eureka status page
-app.get('/info', (req, res) => res.json({ app: APP_NAME, port: PORT, status: 'UP' }));
+// Health endpoint declared to Eureka as healthCheckUrl
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'UP' });
+});
+
+// Info endpoint declared to Eureka as statusPageUrl (name and version read from package.json)
+app.get('/info', (req, res) => {
+  res.json({
+    app: {
+      name: pkg.name,
+      version: pkg.version,
+      description: pkg.description,
+      port: PORT,
+    },
+  });
+});
 
 const client = new Eureka({
   instance: {
@@ -23,7 +38,7 @@ const client = new Eureka({
     hostName: HOST,
     ipAddr: '127.0.0.1',
     statusPageUrl: `http://${HOST}:${PORT}/info`,
-    healthCheckUrl: `http://${HOST}:${PORT}/info`,
+    healthCheckUrl: `http://${HOST}:${PORT}/health`,
     homePageUrl: `http://${HOST}:${PORT}/`,
     port: { $: PORT, '@enabled': true },
     vipAddress: 'meeting',
