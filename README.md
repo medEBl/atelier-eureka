@@ -35,6 +35,46 @@ Les quatre services visibles en même temps, avec plusieurs instances de CANDIDA
 
 ![Dashboard Eureka](docs/eureka-dashboard.jpg)
 
+## Captures des services
+
+Chaque instance enregistrée dans Eureka répond sur son endpoint `hello`.
+
+### Candidat (Spring Boot) — CANDIDAT
+
+`GET http://localhost:8081/api/candidats/hello`
+
+![Candidat 8081](docs/candidat-8081.png)
+
+`GET http://localhost:8091/api/candidats/hello` (2ᵉ instance)
+
+![Candidat 8091](docs/candidat-8091.png)
+
+### Job (Spring Boot) — JOB
+
+`GET http://localhost:8082/api/jobs/hello`
+
+![Job 8082](docs/job-8082.png)
+
+### Meeting (Node.js / Express) — MEETING
+
+`GET http://localhost:8083/api/meetings/hello`
+
+![Meeting 8083](docs/meeting-8083.png)
+
+`GET http://localhost:8093/api/meetings/hello` (2ᵉ instance)
+
+![Meeting 8093](docs/meeting-8093.png)
+
+### Notification (Python / FastAPI) — NOTIFICATION
+
+`GET http://localhost:8084/api/notifications/hello`
+
+![Notification 8084](docs/notification-8084.png)
+
+`GET http://localhost:8094/api/notifications/hello` (2ᵉ instance)
+
+![Notification 8094](docs/notification-8094.png)
+
 ## Lancement
 
 Prérequis : Java 17+, Node.js 18+, Python 3.10+ (Maven est fourni via `mvnw`).
