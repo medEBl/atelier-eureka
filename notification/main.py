@@ -23,9 +23,12 @@ async def lifespan(app: FastAPI):
         status_page_url=f"http://{HOST}:{PORT}/docs",
     )
     print(f"Registered in Eureka as {APP_NAME} on port {PORT}")
-    yield
-    # Shutdown: stop the Eureka client (deregisters the instance)
-    await eureka_client.stop_async()
+    try:
+        yield
+    finally:
+        # Shutdown: stop the Eureka client (deregisters the instance),
+        # even if the app exits early because of an error
+        await eureka_client.stop_async()
 
 
 app = FastAPI(title="Notification service", lifespan=lifespan)
